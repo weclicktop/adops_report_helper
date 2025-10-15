@@ -1,0 +1,775 @@
+/* AdOps Report Helper - Popup Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    width: 420px !important;
+    min-width: 420px !important;
+    max-width: 420px !important;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 420px !important;
+    min-width: 420px !important;
+    max-width: 420px !important;
+    min-height: 420px;
+    background: white;
+    border-radius: 0;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    pointer-events: none;
+}
+
+.header h1 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.header p {
+    font-size: 12px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+.header .version-info {
+    position: absolute;
+    top: 30px;
+    right: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 10px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 2;
+}
+
+.content {
+    padding: 20px;
+}
+
+.settings {
+    margin-bottom: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.setting-group {
+    margin-bottom: 20px;
+}
+
+.setting-group:last-child {
+    margin-bottom: 0;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.setting-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    min-width: 60px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 0;
+    flex-wrap: nowrap;
+    flex: 1;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 40px; /* 统一高度 */
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    color: #6b7280;
+    transition: all 0.2s ease;
+    padding: 8px 12px;
+    background: white;
+    border: none;
+    min-width: 50px;
+    justify-content: center;
+    flex: 1;
+    position: relative;
+}
+
+
+.radio-item:hover {
+    color: #374151;
+    background: #f9fafb;
+}
+
+.radio-item input[type="radio"]:checked + .radio-text {
+    color: #374151;
+    font-weight: 500;
+}
+
+.radio-item input[type="radio"] {
+    margin: 0;
+    margin-right: 4px;
+    width: 12px;
+    height: 12px;
+    accent-color: #4f46e5;
+    cursor: pointer;
+}
+
+.radio-text {
+    user-select: none;
+    font-weight: 500;
+}
+
+.period-select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #374151;
+    background: white;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 16px;
+    padding-right: 32px;
+    height: 40px; /* 统一高度 */
+    box-sizing: border-box;
+}
+
+.period-select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.period-select:hover {
+    border-color: #9ca3af;
+}
+
+.date-range-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.date-range-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 日期范围行布局 */
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.setting-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    min-width: 60px;
+    flex-shrink: 0;
+}
+
+.date-range-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+    flex: 1;
+    min-width: 0;
+    height: 40px; /* 统一高度 */
+    box-sizing: border-box;
+}
+
+.date-range-picker:hover {
+    border-color: #9ca3af;
+}
+
+.date-range-display {
+    flex: 1;
+    text-align: left;
+}
+
+.calendar-icon {
+    font-size: 14px;
+    color: #6b7280;
+    margin-left: 8px;
+}
+
+.prefix-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    color: #374151;
+    transition: all 0.2s ease;
+    min-width: 0;
+    height: 40px; /* 统一高度 */
+    box-sizing: border-box;
+}
+
+.prefix-input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.prefix-input::placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* 日期选择器模态框背景 */
+.date-picker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2147483646;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 日期选择器容器 */
+.date-picker-modal {
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 2147483647;
+    padding: 8px;
+    width: 400px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.date-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.today-btn {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.today-btn:hover {
+    background: #4338ca;
+}
+
+.date-picker-calendars {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.date-picker-month {
+    flex: 1;
+    min-width: 0;
+}
+
+.date-picker-month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.date-picker-nav {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.date-picker-nav:hover {
+    background-color: #f3f4f6;
+}
+
+.date-picker-month-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.date-picker-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 24px);
+    gap: 0;
+    margin-bottom: 3px;
+    justify-content: center;
+}
+
+.date-picker-weekday {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    padding: 3px 0;
+}
+
+.date-picker-days {
+    display: grid;
+    grid-template-columns: repeat(7, 24px);
+    gap: 0;
+    justify-content: center;
+}
+
+.date-picker-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    position: relative;
+    height: 24px;
+    width: 24px;
+    margin: 1px;
+}
+
+.date-picker-day:hover {
+    background-color: #f3f4f6;
+}
+
+.date-picker-day.other-month {
+    color: #d1d5db;
+}
+
+.date-picker-day.future-date {
+    color: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.date-picker-day.today-date {
+    border: 1px solid #93c5fd;
+}
+
+.date-picker-day.selected {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.date-picker-day.in-range {
+    background-color: #e0e7ff;
+    color: #4f46e5;
+}
+
+.date-picker-day.start-date {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.date-picker-day.end-date {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.date-picker-actions {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.date-picker-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.date-picker-btn.primary {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.date-picker-btn.primary:hover {
+    background-color: #4338ca;
+}
+
+.date-picker-btn.secondary {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.date-picker-btn.secondary:hover {
+    background-color: #e5e7eb;
+}
+
+.actions {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.primary-btn, .secondary-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-action {
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.main-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.main-action:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn {
+    background: #f8fafc;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    font-weight: 500;
+}
+
+.secondary-btn:hover {
+    background: #f1f5f9;
+    color: #475569;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.btn-icon {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.info {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+    margin: 0;
+}
+
+.info-header:hover {
+    background: rgba(79, 70, 229, 0.05);
+}
+
+.info h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.expand-icon {
+    font-size: 12px;
+    color: #6b7280;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+.expand-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.info-content {
+    margin-top: 12px;
+    display: none !important;
+}
+
+.info-content.expanded {
+    display: block !important;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+        transform: translateY(0);
+    }
+}
+
+.feature-list {
+    margin-bottom: 16px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding: 8px 0;
+}
+
+.feature-item:last-child {
+    margin-bottom: 0;
+}
+
+.feature-icon {
+    font-size: 16px;
+    margin-right: 10px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.feature-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.feature-content strong {
+    color: #374151;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.feature-content span {
+    color: #6b7280;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.config-list {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+}
+
+.config-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+.config-item:last-child {
+    margin-bottom: 0;
+}
+
+.config-icon {
+    font-size: 12px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.config-item strong {
+    color: #374151;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.footer {
+    background: #f8fafc;
+    padding: 12px 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer small {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.footer-link {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.footer-link:hover {
+    color: #3730a3;
+    text-decoration: underline;
+}
+
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.primary-btn:active {
+    animation: pulse 0.2s ease-in-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 400px) {
+    .container {
+        width: 320px;
+    }
+    
+    .header, .content {
+        padding: 16px;
+    }
+    
+    .date-range-inputs {
+        gap: 8px;
+    }
+    
+    .date-input {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+    
+    .date-separator {
+        font-size: 14px;
+        margin: 0 2px;
+    }
+}

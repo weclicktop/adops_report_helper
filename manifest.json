@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "AdOps Report Helper",
+  "version": "1.0.0",
+  "description": "支付宝广告运营平台报告助手",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://adops.alipay.com/*",
+    "https://admgr-api.alipay.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AdOps Report Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

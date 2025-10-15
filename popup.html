@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=420, initial-scale=1.0">
+    <title>AdOps Report Helper</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AdOps Report Helper</h1>
+            <p>支付宝广告运营平台报告助手</p>
+            <div class="version-info">V2025.09.17.1</div>
+        </div>
+        
+        <div class="content">
+            <!-- 参数设置区域 -->
+            <div class="settings">
+                <div class="setting-group">
+                    <div class="setting-row">
+                        <label class="setting-label">归因方式</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="attribution" value="CHARGE_TIME" checked>
+                                <span class="radio-text">计费</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="attribution" value="CONVERSION_TIME">
+                                <span class="radio-text">转化</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-row">
+                        <label class="setting-label">时间单位</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="timeUnit" value="HOUR">
+                                <span class="radio-text">分时</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="timeUnit" value="DAY" checked>
+                                <span class="radio-text">分天</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-row">
+                        <label class="setting-label">报告周期</label>
+                        <select id="periodSelect" class="period-select">
+                            <option value="yesterday" selected>昨日</option>
+                            <option value="today">今日</option>
+                            <option value="last7days">近7日</option>
+                            <option value="thisMonth">本月</option>
+                            <option value="lastMonth">上月</option>
+                            <option value="custom">自定义</option>
+                        </select>
+                    </div>
+                </div>
+
+                            <div class="setting-group">
+                                <div class="setting-row">
+                                    <label class="setting-label">日期范围</label>
+                                    <div class="date-range-picker" id="dateRangePicker">
+                                        <span class="date-range-display" id="dateRangeDisplay">2025-09-14 至 2025-09-14</span>
+                                        <span class="calendar-icon">📅</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <div class="setting-row">
+                                    <label class="setting-label">报告前缀</label>
+                                    <input type="text" id="reportPrefix" class="prefix-input" placeholder="自定义文件名前缀，留空则使用账户名">
+                                </div>
+                            </div>
+            </div>
+            
+                        <div class="actions">
+                            <button id="downloadBtn" class="primary-btn main-action">
+                                <span class="btn-icon">📊</span>
+                                生成报告
+                            </button>
+
+
+                            <button id="viewDownloadsBtn" class="secondary-btn">
+                                <span class="btn-icon">📥</span>
+                                查看下载中心
+                            </button>
+
+                        </div>
+            
+            <div class="info">
+                <div class="info-header" id="infoHeader">
+                    <h3>功能说明</h3>
+                    <span class="expand-icon" id="expandIcon">▼</span>
+                </div>
+                <div class="info-content" id="infoContent">
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <span class="feature-icon">⚙️</span>
+                            <div class="feature-content">
+                                <strong>参数设置</strong>
+                                <span>选择归因方式、时间单位、报告周期和文件名前缀</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <div class="feature-content">
+                                <strong>生成报告</strong>
+                                <span>根据设置生成报告</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🤖</span>
+                            <div class="feature-content">
+                                <strong>自动下载</strong>
+                                <span>生成成功后自动检测并下载报告</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📥</span>
+                            <div class="feature-content">
+                                <strong>查看下载中心</strong>
+                                <span>跳转到下载中心页面</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="config-list">
+                        <div class="config-item">
+                            <span class="config-icon">✅</span>
+                            <span><strong>归因方式</strong>：计费/转化（可自定义）</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-icon">✅</span>
+                            <span><strong>时间单位</strong>：分时/分天（可自定义）</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-icon">✅</span>
+                            <span><strong>报告周期</strong>：昨日/今日/近7日/自定义（可自定义）</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-icon">📅</span>
+                            <span><strong>自定义日期</strong>：支持选择任意日期范围</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-icon">📝</span>
+                            <span><strong>报告前缀</strong>：自定义文件名前缀，留空则使用账户名</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-content">
+                <small>适用于支付宝数字推广平台下的 <a href="https://adops.alipay.com/report/data-overview" target="_blank" class="footer-link">委托账户数据概览页</a> 和 
+                    <a href="https://adops.alipay.com/report/agent/" target="_blank" class="footer-link">代理账户数据概览页</a></small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 日期选择器模态框 -->
+    <div class="date-picker-overlay" id="datePickerOverlay" style="display: none;">
+        <div class="date-picker-modal" id="datePickerModal">
+            <div class="date-picker-header">
+                <span>选择日期范围</span>
+                <button class="today-btn" id="todayBtn">今天</button>
+            </div>
+            <div class="date-picker-calendars">
+                <div class="date-picker-month" id="datePickerMonth1">
+                    <div class="date-picker-month-header">
+                        <button class="date-picker-nav" id="prevMonth">‹</button>
+                        <span class="date-picker-month-title" id="monthTitle1"></span>
+                    </div>
+                    <div class="date-picker-weekdays">
+                        <div class="date-picker-weekday">一</div>
+                        <div class="date-picker-weekday">二</div>
+                        <div class="date-picker-weekday">三</div>
+                        <div class="date-picker-weekday">四</div>
+                        <div class="date-picker-weekday">五</div>
+                        <div class="date-picker-weekday">六</div>
+                        <div class="date-picker-weekday">日</div>
+                    </div>
+                    <div class="date-picker-days" id="datePickerDays1"></div>
+                </div>
+                <div class="date-picker-month" id="datePickerMonth2">
+                    <div class="date-picker-month-header">
+                        <span class="date-picker-month-title" id="monthTitle2"></span>
+                        <button class="date-picker-nav" id="nextMonth">›</button>
+                    </div>
+                    <div class="date-picker-weekdays">
+                        <div class="date-picker-weekday">一</div>
+                        <div class="date-picker-weekday">二</div>
+                        <div class="date-picker-weekday">三</div>
+                        <div class="date-picker-weekday">四</div>
+                        <div class="date-picker-weekday">五</div>
+                        <div class="date-picker-weekday">六</div>
+                        <div class="date-picker-weekday">日</div>
+                    </div>
+                    <div class="date-picker-days" id="datePickerDays2"></div>
+                </div>
+            </div>
+            <div class="date-picker-actions">
+                <button class="date-picker-btn secondary" id="cancelBtn">取消</button>
+                <button class="date-picker-btn primary" id="confirmBtn">确定</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
